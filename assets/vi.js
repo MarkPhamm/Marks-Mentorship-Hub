@@ -10,7 +10,6 @@ var VI = {
   'nav.about': 'về Mark',
   'cta.short': 'kết nối',
   'cta.main': 'kết nối LinkedIn kèm lời nhắn',
-  'cta.quiz': 'làm bài tự kiểm tra 10 phút',
   'qz.h2': 'chưa biết mình đang ở đâu?',
   'qz.body': 'Phần lớn mọi người không gọi tên được mình đang kẹt ở đâu, nên học tràn lan mọi thứ. Chọn công việc bạn muốn, trả lời 12 câu, và xem nên sửa chủ đề nào trước. Không có gì được lưu lại, và kết quả viết sẵn dòng "đang kẹt" trong lời nhắn cho bạn.',
   'qz.pick': 'chọn công việc bạn muốn',

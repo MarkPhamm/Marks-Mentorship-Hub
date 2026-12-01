@@ -76,4 +76,4 @@ The visual styling of a right or wrong answer (violet = right, a muted strike = 
 
 - Questions made harder (interview level), and the page now says 10 minutes.
 - Split by track: the visitor picks data analyst, analytics engineer or data engineer (`quiz.html?track=da|ae|de`). Each track gets 4 topics × 3 questions: DA = sql, stats, metrics & dashboards, python; AE = sql, dbt, data modeling, git; DE = sql, python, pipelines & spark, git. The hand-off fills both `Aiming:` and `Stuck:` (`?aiming=&stuck=`).
-- The homepage gets a "not sure where you are?" section right after the hero, with a hand-drawn sketch (`drawing/where.js`, `where-m.js`) and one button per track; the hero has a "take the 10-minute quiz" button that scrolls to it.
+- The homepage gets a "not sure where you are?" section right after the hero, with a hand-drawn sketch (`drawing/where.js`, `where-m.js`) and one button per track. (A hero button to it was tried and removed.)
