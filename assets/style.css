@@ -138,7 +138,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .hero-sub { font-size: clamp(20px, 3vw, 26px); margin: 0 0 18px; }
 .hero h1 .swipe { display: inline-block; padding: 0 10px; }
 .hero-body { margin: 0 auto 26px; }
-.hero-cta { margin-top: 0; margin-bottom: 0; }
+.hero-cta { margin-top: 0; margin-bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.quiz-pick, .quiz-tracks { max-width: none; }
+.quiz-pick { text-align: center; font-size: 24px; margin-bottom: 12px; }
+.quiz-tracks { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .hero .drawing { margin-top: 36px; }
 .hero p { margin-left: auto; margin-right: auto; }
 
@@ -522,3 +525,22 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .track li a { text-decoration: underline; text-underline-offset: 3px; }
 .track li a:hover { color: var(--violet); }
 .tracks { align-items: start; }
+
+/* quiz page (quiz.html) */
+.quiz h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 12px; }
+.pick-prompt { font-size: 22px; margin: 24px 0 12px; }
+.pick { display: flex; flex-wrap: wrap; gap: 12px; }
+.pick .btn[aria-pressed="true"] { border-color: var(--violet); background: #f5f3ff; }
+.q { border: 0; padding: 0; margin: 32px 0 0; min-width: 0; }
+.q legend { font-size: 22px; padding: 0; margin-bottom: 12px; }
+.q pre { overflow-x: auto; max-width: 100%; margin: 0 0 12px; padding: 12px; background: #f5f3ff; border-left: 3px solid var(--violet); font-size: 14px; }
+.choice { display: block; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 10px 14px; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+.choice:hover:not(:disabled) { border-color: var(--violet); }
+.choice:disabled { cursor: default; }
+.choice.right { border-color: var(--violet); background: #f5f3ff; box-shadow: inset 4px 0 0 var(--violet); }
+.choice.wrong { color: var(--grey); text-decoration: line-through; border-style: dashed; border-color: var(--grey); }
+.why { margin: 4px 0 0; color: var(--grey); }
+.quiz-result { margin-top: 56px; }
+.scores { list-style: none; padding: 0; margin: 0 0 16px; font-size: 22px; }
+.scores li { display: flex; justify-content: space-between; max-width: 320px; padding: 4px 0; border-bottom: 1px dashed var(--grey); }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }

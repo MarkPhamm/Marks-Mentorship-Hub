@@ -304,6 +304,15 @@
     var go = document.getElementById('note-go');
     if (go) go.addEventListener('click', function () { if (out.textContent) copyNote(); });
     form.hidden = false;
+    // the quiz hands off its result as ?aiming= and ?stuck=; fill the fields, then drop only those params (same as ?lang= above)
+    var params = new URLSearchParams(location.search);
+    ['aiming', 'stuck'].forEach(function (k) {
+      if (!params.has(k)) return;
+      form.elements[k].value = params.get(k).trim().slice(0, form.elements[k].maxLength);
+      params.delete(k);
+    });
+    var search = params.toString();
+    history.replaceState(null, '', location.pathname + (search ? '?' + search : '') + location.hash);
     build();
   }
 
@@ -398,7 +407,8 @@
       try { localStorage.setItem('consent', answer); } catch (e) {}
       banner.hidden = true;
     });
-    document.getElementById('consent-open').addEventListener('click', function () { banner.hidden = false; });
+    var reopen = document.getElementById('consent-open');
+    if (reopen) reopen.addEventListener('click', function () { banner.hidden = false; });
   }
 
   /* ---- boot ---- */
@@ -415,8 +425,8 @@
       .then(render)
       .catch(function () {});
   }
-  load('assets/contrib.json', renderContrib);
-  load('assets/qdbd.json', function (data) {
+  if (document.getElementById('contrib')) load('assets/contrib.json', renderContrib);
+  if (document.getElementById('qdbd-month')) load('assets/qdbd.json', function (data) {
     // a string such as "unavailable" would render as NaN+; the refresh script rejects those, this is the backstop
     if (typeof data.last_month !== 'number' || !(data.last_month > 0)) return;
     document.getElementById('qdbd-month').textContent = (Math.floor(data.last_month / 100) * 100).toLocaleString('en-US') + '+';

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where are you? | Mark Mentorship</title>
+<meta name="description" content="A 10-minute self-check for students aiming at a first data job, by track: data analyst, analytics engineer or data engineer. It tells you where to look next. It is not an exam.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta property="og:title" content="Where are you? A 10-minute check">
+<meta property="og:description" content="12 short questions for your track. See your weakest spot and what to read next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://markmentorship.com/quiz.html">
+<meta property="og:image" content="https://markmentorship.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://markmentorship.com/assets/img/og.png">
+<link rel="canonical" href="https://markmentorship.com/quiz.html">
+<!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
+<script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push(arguments);};
+(function () {
+  var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
+  var a = choice === 'yes' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KVM572XB');</script>
+<!-- End Google Tag Manager -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zevcpmfyfc");
+</script>
+</head>
+<body>
+<a class="skip-link" href="#top" data-i18n="skip">skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="./">
+    <img src="assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
+    <span class="hand" data-i18n="brand">Mark Mentorship</span>
+  </a>
+  <div class="header-actions">
+    <button id="lang-toggle" class="lang-toggle hand" type="button">VI</button>
+    <a class="btn hand" data-sketch="box" href="./#note" data-i18n="cta.short">add me</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section quiz">
+    <h1 class="hand" data-i18n="quiz.h1">where are you?</h1>
+    <p data-i18n="quiz.intro">Pick a track and get 12 short questions on its four topics. About 10 minutes. It's a mirror, not an exam: nothing is stored, and no score keeps you from anything.</p>
+    <p class="pick-prompt hand" data-i18n="quiz.pick">pick the job you want</p>
+    <div class="pick" role="group" data-i18n-aria="quiz.pick" aria-label="pick the job you want">
+      <button type="button" class="btn hand" data-sketch="box" data-track="da" aria-pressed="false" data-i18n="quiz.track.da">data analyst</button>
+      <button type="button" class="btn hand" data-sketch="box" data-track="ae" aria-pressed="false" data-i18n="quiz.track.ae">analytics engineer</button>
+      <button type="button" class="btn hand" data-sketch="box" data-track="de" aria-pressed="false" data-i18n="quiz.track.de">data engineer</button>
+    </div>
+    <fieldset class="q" data-topic="sql" data-tracks="da ae de">
+      <legend class="hand" data-i18n="quiz.sql1.q">table b has a row where a_id is NULL. what does this return?</legend>
+      <pre><code>SELECT * FROM a
+WHERE id NOT IN (SELECT a_id FROM b)</code></pre>
+      <button type="button" class="choice" data-i18n="quiz.sql1.a">the rows of a whose id isn't in b</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.sql1.b">no rows at all</button>
+      <button type="button" class="choice" data-i18n="quiz.sql1.c">an error</button>
+      <button type="button" class="choice" data-i18n="quiz.sql1.d">every row of a</button>
+      <p class="why" data-i18n="quiz.sql1.why" hidden>id NOT IN (…, NULL) means id &lt;&gt; NULL somewhere, which is unknown, never true. Use NOT EXISTS, or filter the NULLs out of the subquery.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="sql" data-tracks="da ae de">
+      <legend class="hand" data-i18n="quiz.sql2.q">customer 3 has no orders. what count does this show for customer 3?</legend>
+      <pre><code>SELECT c.id, COUNT(*) AS orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id</code></pre>
+      <button type="button" class="choice">0</button>
+      <button type="button" class="choice">NULL</button>
+      <button type="button" class="choice" data-correct>1</button>
+      <button type="button" class="choice" data-i18n="quiz.sql2.d">customer 3 is missing</button>
+      <p class="why" data-i18n="quiz.sql2.why" hidden>the LEFT JOIN keeps customer 3 as one row of NULLs, and COUNT(*) counts rows. COUNT(o.id) skips NULLs and gives 0.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="sql" data-tracks="da ae de">
+      <legend class="hand" data-i18n="quiz.sql3.q">d has a tie. what running totals come out?</legend>
+      <pre><code>-- d: 1, 2, 2, 3   x: 10, 20, 30, 40
+SELECT d, SUM(x) OVER (ORDER BY d) FROM t</code></pre>
+      <button type="button" class="choice">10, 30, 60, 100</button>
+      <button type="button" class="choice" data-correct>10, 60, 60, 100</button>
+      <button type="button" class="choice">10, 20, 30, 40</button>
+      <button type="button" class="choice">100, 100, 100, 100</button>
+      <p class="why" data-i18n="quiz.sql3.why" hidden>with ORDER BY and no frame, the default is RANGE … CURRENT ROW, so tied rows are peers and share one total. Write ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW for a row-by-row total.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="python" data-tracks="da de">
+      <legend class="hand" data-i18n="quiz.python1.q">what does this print?</legend>
+      <pre><code>fs = [lambda: i for i in range(3)]
+print([f() for f in fs])</code></pre>
+      <button type="button" class="choice">[0, 1, 2]</button>
+      <button type="button" class="choice">[0, 0, 0]</button>
+      <button type="button" class="choice">[3, 3, 3]</button>
+      <button type="button" class="choice" data-correct>[2, 2, 2]</button>
+      <p class="why" data-i18n="quiz.python1.why" hidden>each lambda looks up i when it runs, not when it was made. By then the loop is done and i is 2. Bind it early: lambda i=i: i.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="python" data-tracks="da de">
+      <legend class="hand" data-i18n="quiz.python2.q">what does this print?</legend>
+      <pre><code>a = [1, 2]
+b = a
+b = b + [3]
+b += [4]
+print(a)</code></pre>
+      <button type="button" class="choice" data-correct>[1, 2]</button>
+      <button type="button" class="choice">[1, 2, 3]</button>
+      <button type="button" class="choice">[1, 2, 4]</button>
+      <button type="button" class="choice">[1, 2, 3, 4]</button>
+      <p class="why" data-i18n="quiz.python2.why" hidden>b + [3] builds a new list, so b stops pointing at a. The += then changes that new list in place. a never moves.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="python" data-tracks="da de">
+      <legend class="hand" data-i18n="quiz.python3.q">what does this print?</legend>
+      <pre><code>rows = (x * 2 for x in range(3))
+print(sum(rows), sum(rows))</code></pre>
+      <button type="button" class="choice">6 6</button>
+      <button type="button" class="choice">0 6</button>
+      <button type="button" class="choice" data-correct>6 0</button>
+      <button type="button" class="choice" data-i18n="quiz.python3.d">a TypeError</button>
+      <p class="why" data-i18n="quiz.python3.why" hidden>a generator runs once. The first sum uses it up, the second gets nothing. Use a list if you need it twice.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="git" data-tracks="ae de">
+      <legend class="hand" data-i18n="quiz.git1.q">you rebased a branch your teammate already pulled, and git push is rejected. what's the safe move?</legend>
+      <button type="button" class="choice">git push --force</button>
+      <button type="button" class="choice" data-i18n="quiz.git1.b">git pull, then push again</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.git1.c">tell your teammate, then git push --force-with-lease</button>
+      <button type="button" class="choice" data-i18n="quiz.git1.d">delete the remote branch and push it fresh</button>
+      <p class="why" data-i18n="quiz.git1.why" hidden>rebase rewrote the commits, so the remote looks like it diverged. --force-with-lease refuses if someone pushed since you last fetched, and your teammate needs to know their copy is stale. Pulling would merge the old and new copies of every commit.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="git" data-tracks="ae de">
+      <legend class="hand" data-i18n="quiz.git2.q">you ran git reset --hard HEAD~3 and lost 3 commits you never pushed. can you get them back?</legend>
+      <button type="button" class="choice" data-i18n="quiz.git2.a">no, --hard deletes them for good</button>
+      <button type="button" class="choice" data-i18n="quiz.git2.b">only if they were pushed somewhere</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.git2.c">yes: git reflog shows the old HEAD, then git reset --hard to that hash</button>
+      <button type="button" class="choice" data-i18n="quiz.git2.d">yes: git stash pop</button>
+      <p class="why" data-i18n="quiz.git2.why" hidden>reset moves the branch pointer; the commits stay in the repo for weeks. reflog records every place HEAD has been.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="git" data-tracks="ae de">
+      <legend class="hand" data-i18n="quiz.git3.q">you added data/*.csv to .gitignore, but git status still shows data/sales.csv as modified. why?</legend>
+      <button type="button" class="choice" data-i18n="quiz.git3.a">the pattern needs a leading slash</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.git3.b">the file is already tracked, and .gitignore only affects untracked files</button>
+      <button type="button" class="choice" data-i18n="quiz.git3.c">.gitignore only takes effect after a commit</button>
+      <button type="button" class="choice" data-i18n="quiz.git3.d">git caches .gitignore until you restart the terminal</button>
+      <p class="why" data-i18n="quiz.git3.why" hidden>run git rm --cached data/sales.csv to stop tracking it and keep the file on disk. Then commit.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="stats" data-tracks="da">
+      <legend class="hand" data-i18n="quiz.stats1.q">treatment A has a higher success rate than B for small cases and for large cases. overall, A has the lower rate. how?</legend>
+      <button type="button" class="choice" data-i18n="quiz.stats1.a">someone made an arithmetic mistake</button>
+      <button type="button" class="choice" data-i18n="quiz.stats1.b">the sample is too small to trust</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.stats1.c">A got far more of the hard cases, so the mix drags its total down</button>
+      <button type="button" class="choice" data-i18n="quiz.stats1.d">B is better, and the subgroups are lying</button>
+      <p class="why" data-i18n="quiz.stats1.why" hidden>this is Simpson's paradox. When the groups differ in mix, a pooled rate can flip. Compare like with like, or adjust for the mix.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="stats" data-tracks="da">
+      <legend class="hand" data-i18n="quiz.stats2.q">you check 20 metrics in an A/B test. nothing really changed. at α = 0.05, what's the chance at least one comes out 'significant'?</legend>
+      <button type="button" class="choice" data-i18n="quiz.stats2.a">5%</button>
+      <button type="button" class="choice" data-i18n="quiz.stats2.b">about 20%</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.stats2.c">about 64%</button>
+      <button type="button" class="choice" data-i18n="quiz.stats2.d">0%: nothing changed</button>
+      <p class="why" data-i18n="quiz.stats2.why" hidden>1 − 0.95^20 ≈ 0.64. Test many things and something will look real. Pick the main metric in advance, or correct for multiple tests.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="stats" data-tracks="da">
+      <legend class="hand" data-i18n="quiz.stats3.q">the 10 worst stores last month got a new manager. this month they improved more than any other stores. does that prove the managers worked?</legend>
+      <button type="button" class="choice" data-i18n="quiz.stats3.a">yes, the improvement is right there</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.stats3.b">no: the worst performers tend to bounce back toward average anyway, so you need a comparison group</button>
+      <button type="button" class="choice" data-i18n="quiz.stats3.c">yes, if the improvement is above 10%</button>
+      <button type="button" class="choice" data-i18n="quiz.stats3.d">no: one month of data can never show anything</button>
+      <p class="why" data-i18n="quiz.stats3.why" hidden>this is regression to the mean. Part of any extreme result is luck, and luck doesn't repeat. Compare against bad stores that didn't get a new manager.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="dash" data-tracks="da">
+      <legend class="hand" data-i18n="quiz.dash1.q">a 'total' row averages the three regional order values. what's the real overall average order value?</legend>
+      <pre><code>-- region  avg_order  orders
+-- north   $50        1,000
+-- south   $100       10
+-- west    $80        10</code></pre>
+      <button type="button" class="choice" data-i18n="quiz.dash1.a">$76.67, the average of the three</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.dash1.b">about $51</button>
+      <button type="button" class="choice" data-i18n="quiz.dash1.c">$80, the median of the three</button>
+      <button type="button" class="choice" data-i18n="quiz.dash1.d">can't tell without the raw orders</button>
+      <p class="why" data-i18n="quiz.dash1.why" hidden>total revenue over total orders: (50,000 + 1,000 + 800) / 1,020 ≈ $50.78. An average of averages gives a 10-order region the same weight as a 1,000-order one.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="dash" data-tracks="da">
+      <legend class="hand" data-i18n="quiz.dash2.q">conversion rate went from 4% to 5%, but orders went down. how?</legend>
+      <button type="button" class="choice" data-i18n="quiz.dash2.a">a tracking bug: that can't happen</button>
+      <button type="button" class="choice" data-i18n="quiz.dash2.b">more refunds this month</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.dash2.c">fewer people visited, and visits fell faster than orders</button>
+      <button type="button" class="choice" data-i18n="quiz.dash2.d">the rate is rounded</button>
+      <p class="why" data-i18n="quiz.dash2.why" hidden>a rate has two moving parts. Always show the count next to the rate, so nobody celebrates a smaller business.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="dash" data-tracks="da">
+      <legend class="hand" data-i18n="quiz.dash3.q">weekly active users for the 4 weeks of a month were 100, 120, 110 and 130. what's the monthly active users?</legend>
+      <button type="button" class="choice">460</button>
+      <button type="button" class="choice">115</button>
+      <button type="button" class="choice">130</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.dash3.d">somewhere from 130 to 460: you need the raw user ids</button>
+      <p class="why" data-i18n="quiz.dash3.why" hidden>distinct counts don't add up. The same person active in 3 weeks counts once in the month. Count distinct users over the month itself.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="dbt" data-tracks="ae">
+      <legend class="hand" data-i18n="quiz.dbt1.q">your staging model is a view and your mart is a table. you change the staging SQL and run dbt run -s mart. does the mart pick up the change?</legend>
+      <button type="button" class="choice" data-i18n="quiz.dbt1.a">yes, a view always runs its latest SQL</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.dbt1.b">no: the view in the warehouse still holds the old SQL until it's run too, so use dbt run -s +mart</button>
+      <button type="button" class="choice" data-i18n="quiz.dbt1.c">yes, dbt rebuilds every upstream model automatically</button>
+      <button type="button" class="choice" data-i18n="quiz.dbt1.d">no, views can't feed tables</button>
+      <p class="why" data-i18n="quiz.dbt1.why" hidden>a view stores its SQL in the warehouse when dbt builds it. -s mart builds only the mart; the + prefix adds everything upstream.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="dbt" data-tracks="ae">
+      <legend class="hand" data-i18n="quiz.dbt2.q">an order row arrives late: its updated_at is older than the newest one already in the table. what happens on the next run?</legend>
+      <pre><code>{{ config(materialized='incremental', unique_key='order_id') }}
+select * from {{ ref('stg_orders') }}
+{% if is_incremental() %}
+where updated_at &gt; (select max(updated_at) from {{ this }})
+{% endif %}</code></pre>
+      <button type="button" class="choice" data-i18n="quiz.dbt2.a">it's merged in on order_id</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.dbt2.b">it's skipped for good, unless you full-refresh</button>
+      <button type="button" class="choice" data-i18n="quiz.dbt2.c">dbt errors on the out-of-order row</button>
+      <button type="button" class="choice" data-i18n="quiz.dbt2.d">it's inserted as a duplicate</button>
+      <p class="why" data-i18n="quiz.dbt2.why" hidden>the filter only lets rows newer than the max through. Late rows need a lookback window, like max(updated_at) minus 3 days, with unique_key handling the overlap.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="dbt" data-tracks="ae">
+      <legend class="hand" data-i18n="quiz.dbt3.q">why write {{ ref('stg_orders') }} instead of analytics.stg_orders?</legend>
+      <button type="button" class="choice" data-i18n="quiz.dbt3.a">it makes the query faster</button>
+      <button type="button" class="choice" data-i18n="quiz.dbt3.b">Jinja won't compile a plain table name</button>
+      <button type="button" class="choice" data-i18n="quiz.dbt3.c">it caches the result between runs</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.dbt3.d">dbt learns the run order from it and points it at the right schema for dev or prod</button>
+      <p class="why" data-i18n="quiz.dbt3.why" hidden>ref builds the DAG, so models run in the right order and show up in lineage. A hard-coded name skips both, and dev would read prod.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="model" data-tracks="ae">
+      <legend class="hand" data-i18n="quiz.model1.q">fact_orders is one row per order. you join order_items to add product_category, then SUM(order_total). what happens?</legend>
+      <button type="button" class="choice" data-i18n="quiz.model1.a">the same total, just with a category</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.model1.b">revenue goes up: each order repeats once per item</button>
+      <button type="button" class="choice" data-i18n="quiz.model1.c">orders without items disappear, so revenue goes down</button>
+      <button type="button" class="choice" data-i18n="quiz.model1.d">an error, because of the grain</button>
+      <p class="why" data-i18n="quiz.model1.why" hidden>the join fans out to one row per item, so each order_total is summed once per item. Sum at the item grain, or aggregate the items before you join.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="model" data-tracks="ae">
+      <legend class="hand" data-i18n="quiz.model2.q">dim_customer is SCD type 2. which join gets each customer's city at the time of the order?</legend>
+      <button type="button" class="choice">ON o.customer_id = c.customer_id</button>
+      <button type="button" class="choice">ON o.customer_id = c.customer_id AND c.is_current</button>
+      <button type="button" class="choice" data-correct>ON o.customer_id = c.customer_id AND o.order_date &gt;= c.valid_from AND o.order_date &lt; c.valid_to</button>
+      <button type="button" class="choice">ON o.customer_id = c.customer_id AND o.order_date = c.valid_from</button>
+      <p class="why" data-i18n="quiz.model2.why" hidden>SCD2 keeps one row per version. The first join multiplies orders by versions, is_current gives today's city, and only the date range picks the version that was true then. Give the open row a far-future valid_to, or handle NULL.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="model" data-tracks="ae">
+      <legend class="hand" data-i18n="quiz.model3.q">some orders are guest checkouts with no customer. what's the usual way to keep them in the star schema?</legend>
+      <button type="button" class="choice" data-i18n="quiz.model3.a">drop them, since they're not real customers</button>
+      <button type="button" class="choice" data-i18n="quiz.model3.b">leave customer_key NULL</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.model3.c">point them at an 'unknown' customer row, like key -1</button>
+      <button type="button" class="choice" data-i18n="quiz.model3.d">create a new customer per guest order</button>
+      <p class="why" data-i18n="quiz.model3.why" hidden>a NULL key falls out of every inner join, so revenue quietly shrinks. An unknown row keeps the joins whole and makes the gap visible.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="spark" data-tracks="de">
+      <legend class="hand" data-i18n="quiz.spark1.q">how many times does Spark read events/?</legend>
+      <pre><code>df = spark.read.parquet("events/")
+vn = df.filter("country = 'VN'")
+vn.count()
+vn.write.parquet("out/")</code></pre>
+      <button type="button" class="choice">0</button>
+      <button type="button" class="choice">1</button>
+      <button type="button" class="choice" data-correct>2</button>
+      <button type="button" class="choice" data-i18n="quiz.spark1.d">once per partition</button>
+      <p class="why" data-i18n="quiz.spark1.why" hidden>transformations are lazy and each action runs the whole plan again. count() reads, write reads again. vn.cache() before the count makes it one.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="spark" data-tracks="de">
+      <legend class="hand" data-i18n="quiz.spark2.q">your daily job appends yesterday's data. it failed halfway, and you rerun it. what goes wrong?</legend>
+      <button type="button" class="choice" data-i18n="quiz.spark2.a">nothing, appends are safe</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.spark2.b">the half that loaded the first time is now there twice</button>
+      <button type="button" class="choice" data-i18n="quiz.spark2.c">the rerun fails because the table is locked</button>
+      <button type="button" class="choice" data-i18n="quiz.spark2.d">yesterday's data is lost</button>
+      <p class="why" data-i18n="quiz.spark2.why" hidden>make reruns safe: overwrite yesterday's partition, or delete then insert, or MERGE on a key. A job you can run twice with the same result is idempotent.</p>
+    </fieldset>
+    <fieldset class="q" data-topic="spark" data-tracks="de">
+      <legend class="hand" data-i18n="quiz.spark3.q">you join 1B events to users. 199 tasks finish in 30 seconds, one runs for 40 minutes. most likely cause?</legend>
+      <button type="button" class="choice" data-i18n="quiz.spark3.a">the cluster is too small</button>
+      <button type="button" class="choice" data-i18n="quiz.spark3.b">a slow node</button>
+      <button type="button" class="choice" data-i18n="quiz.spark3.c">Parquet is the wrong format</button>
+      <button type="button" class="choice" data-correct data-i18n="quiz.spark3.d">skew: one key, often NULL or a bot user_id, holds most of the rows</button>
+      <p class="why" data-i18n="quiz.spark3.why" hidden>a join sends each key to one task. Filter or split out the NULLs, salt the hot key, or broadcast the small side.</p>
+    </fieldset>
+
+    <div id="quiz-result" class="quiz-result" hidden>
+      <h2 class="hand" data-i18n="quiz.result.h">here's where you are</h2>
+      <ul class="scores hand">
+        <li data-topic="sql"><span data-i18n="quiz.topic.sql">sql</span> <strong>0/3</strong></li>
+        <li data-topic="python"><span data-i18n="quiz.topic.python">python</span> <strong>0/3</strong></li>
+        <li data-topic="git"><span data-i18n="quiz.topic.git">git</span> <strong>0/3</strong></li>
+        <li data-topic="stats"><span data-i18n="quiz.topic.stats">stats</span> <strong>0/3</strong></li>
+        <li data-topic="dash"><span data-i18n="quiz.topic.dash">metrics &amp; dashboards</span> <strong>0/3</strong></li>
+        <li data-topic="dbt"><span data-i18n="quiz.topic.dbt">dbt</span> <strong>0/3</strong></li>
+        <li data-topic="model"><span data-i18n="quiz.topic.model">data modeling</span> <strong>0/3</strong></li>
+        <li data-topic="spark"><span data-i18n="quiz.topic.spark">pipelines &amp; spark</span> <strong>0/3</strong></li>
+      </ul>
+      <p class="weakest"><span data-i18n="quiz.weakest">your weakest spot right now:</span> <strong class="hand">
+        <span data-w="sql" data-i18n="quiz.topic.sql" hidden>sql</span><span data-w="python" data-i18n="quiz.topic.python" hidden>python</span><span data-w="git" data-i18n="quiz.topic.git" hidden>git</span><span data-w="stats" data-i18n="quiz.topic.stats" hidden>stats</span><span data-w="dash" data-i18n="quiz.topic.dash" hidden>metrics &amp; dashboards</span><span data-w="dbt" data-i18n="quiz.topic.dbt" hidden>dbt</span><span data-w="model" data-i18n="quiz.topic.model" hidden>data modeling</span><span data-w="spark" data-i18n="quiz.topic.spark" hidden>pipelines &amp; spark</span></strong></p>
+      <p class="read-next"><span data-i18n="quiz.read">read next:</span>
+        <a data-read="sql" href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener" data-i18n="quiz.read.sql" hidden>SQL 101: the roadmap</a>
+        <a data-read="python" href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener" data-i18n="quiz.read.python" hidden>pip, Poetry and uv</a>
+        <a data-read="git" href="https://github.com/MarkPhamm/Mentorships/tree/main/github" target="_blank" rel="noopener" data-i18n="quiz.read.git" hidden>the GitHub chapter of the playbook</a>
+        <a data-read="dash" href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener" data-i18n="quiz.read.dash" hidden>Power BI or Tableau? wrong question</a>
+        <a data-read="dbt" href="https://aehandbook.substack.com/p/dbt-101-dbt-fundamental" target="_blank" rel="noopener" data-i18n="quiz.read.dbt" hidden>dbt 101: fundamentals</a>
+        <a data-read="model" href="https://aehandbook.substack.com/p/dbt-203-dbt-snapshots" target="_blank" rel="noopener" data-i18n="quiz.read.model" hidden>dbt 203: snapshots</a>
+        <a data-read="spark" href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener" data-i18n="quiz.read.spark" hidden>all things Spark TL;DR 1</a>
+        <span data-read="stats" data-i18n="quiz.read.stats" hidden>no post on this yet — ask me about it in your note</span>
+      </p>
+      <span id="quiz-suffix" data-i18n="quiz.stuck.suffix" hidden>on your quiz</span>
+      <p class="quiz-actions">
+        <a id="quiz-note" class="btn btn-big hand" data-sketch="box" href="./#note" data-i18n="quiz.note">put this in my note</a>
+        <button id="quiz-retake" class="btn hand" type="button" data-sketch="box" data-i18n="quiz.retake">retake</button>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer hand">
+  <span data-i18n="footer.line">drawn by hand, like everything else here.</span>
+  <nav data-i18n-aria="aria.links" aria-label="Links">
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/MarkPhamm/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span data-i18n="footer.privacy">Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, with cookies only if you say yes. Notes you type here are never recorded.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" data-i18n="footer.google">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener" data-i18n="footer.microsoft">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand" data-i18n="footer.cookies">cookie choice</button>
+  </p>
+</footer>
+
+<div id="consent" class="consent" role="region" data-i18n-aria="aria.consent" aria-label="Cookie choice" hidden>
+  <p data-i18n="consent.body">Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes" data-i18n="consent.yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no" data-i18n="consent.no">no thanks</button>
+  </p>
+
+<script src="assets/vendor/rough.js" defer></script>
+<script src="assets/vi.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+</body>
+</html>

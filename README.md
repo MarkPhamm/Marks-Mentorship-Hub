@@ -4,9 +4,13 @@ markmentorship.com — one-page site for Mark's data mentorship. Plain HTML/CSS/
 
 ## Edit copy
 
-- English lives in `index.html`. Every translatable element has a `data-i18n="key"`.
+- English lives in `index.html` and `quiz.html`. Every translatable element has a `data-i18n="key"`.
 - Vietnamese lives in `assets/vi.js`, keyed by those attributes.
 - After editing either, run `node scripts/check-i18n.mjs` — it fails if a key is missing on one side. The same check runs on every push and pull request. Placeholders, accessible names, and note-line prefixes use `data-i18n-placeholder`, `data-i18n-aria`, and `data-i18n-prefix`.
+
+## Edit the quiz
+
+Questions are static HTML in `quiz.html`, one `<fieldset class="q" data-topic>` each. `data-tracks` lists which tracks (da, ae, de) see it; the track → topics map lives in `assets/quiz.js`. Mark the right choice with `data-correct`; the `.why` line explains it. Vietnamese strings live in `assets/vi.js` under `quiz.*`. Run `node scripts/check-i18n.mjs` after editing. The result hands off to the note builder through `?aiming=` and `?stuck=` (`initNoteBuilder` in `assets/site.js` fills those lines and drops the params).
 
 ## Refresh the numbers
 
@@ -31,7 +35,7 @@ uv run --with playwright python3 make.py hero   # or: how, note, offer
 cp hero.png ../assets/img/
 ```
 
-Each drawing is a small JS file (`drawing/hero.js`, `how.js`, `note.js`, `offer.js`) rendered by `make.py`. Each of those four has a phone cut (`hero-m.js` and so on, 1100px wide with bigger labels) that `index.html` serves below 640px through `<picture>`; change both when you change one. `portrait.js` is the sketch in the about section; `projects.js` (the skytrax pipeline) and `findings.js` (the dashboard KPIs, snapshot 2026-07-30 from the skytrax_reviews README) also have `-m` cuts. `sql-ss.js` and `sql-lc.js` are the StrataScratch and LeetCode scoreboards under the SQL stat. They share one layout and size, so change both together; each image on the page links to that profile. `explorer.js` is the sketch on Tien's project card, standing in for a screenshot until his live explorer loads data again. The other card pictures are hand-drawn from each mentee repo's real numbers (`drawing/proj-*.js`), rendered by `make.py` and saved as `assets/img/proj-*.webp`.
+Each drawing is a small JS file (`drawing/hero.js`, `how.js`, `note.js`, `offer.js`) rendered by `make.py`. Each of those four has a phone cut (`hero-m.js` and so on, 1100px wide with bigger labels) that `index.html` serves below 640px through `<picture>`; change both when you change one. `portrait.js` is the sketch in the about section; `projects.js` (the skytrax pipeline) and `findings.js` (the dashboard KPIs, snapshot 2026-07-30 from the skytrax_reviews README) also have `-m` cuts. `sql-ss.js` and `sql-lc.js` are the StrataScratch and LeetCode scoreboards under the SQL stat. They share one layout and size, so change both together; each image on the page links to that profile. `where.js` (with a `where-m.js` phone cut) is the lost-in-question-marks sketch in the quiz section; its scorecard is an example, not real data. `explorer.js` is the sketch on Tien's project card, standing in for a screenshot until his live explorer loads data again. The other card pictures are hand-drawn from each mentee repo's real numbers (`drawing/proj-*.js`), rendered by `make.py` and saved as `assets/img/proj-*.webp`.
 
 ## Preview locally
 
@@ -45,6 +49,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Other files
 
+- `quiz.html`: the 10-minute check, linked from the note builder.
 - `404.html`: GitHub Pages serves it for unknown paths.
 - `assets/img/og.png`: the social preview card (og:image, 1200x630).
 - `robots.txt`, `sitemap.xml`: SEO plumbing, nothing to maintain.
